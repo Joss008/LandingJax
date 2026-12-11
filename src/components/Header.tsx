@@ -8,10 +8,8 @@ import { site, whatsappUrl } from "@/lib/site";
 
 const navLinks = [
   { label: "Inicio", href: "#inicio", id: "inicio" },
-  { label: "Servicios", href: "#servicios", id: "servicios" },
-  { label: "Portafolio", href: "#portafolio", id: "portafolio" },
-  { label: "Integración", href: "#integracion", id: "integracion" },
-  { label: "Inversión", href: "#cotizacion", id: "cotizacion" },
+  { label: "Nosotros", href: "#nosotros", id: "nosotros" },
+  { label: "Soluciones", href: "#soluciones", id: "soluciones" },
   { label: "FAQ", href: "#faq", id: "faq" },
   { label: "Contacto", href: "#contacto", id: "contacto" },
 ];
@@ -68,10 +66,10 @@ export default function Header() {
     <>
       <nav
         aria-label="Navegación principal"
-        className={`fixed left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-10 transition-[top,max-width,height,margin,background-color,border-color,border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+        className={`fixed left-0 right-0 mx-auto z-50 flex items-center justify-between px-4 sm:px-6 md:px-10 transition-[top,width,max-width,height,background-color,border-color,border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
           scrolled
-            ? "top-2 sm:top-3 md:top-4 mx-auto max-w-5xl liquid-glass-pill rounded-full h-14 sm:h-16"
-            : "top-0 mx-0 max-w-full bg-transparent border border-transparent rounded-none h-20 sm:h-24"
+            ? "top-2 sm:top-3 md:top-4 w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-5xl liquid-glass-pill rounded-full h-14 sm:h-16"
+            : "top-0 w-full max-w-full bg-transparent border border-transparent rounded-none h-20 sm:h-24"
         }`}
       >
         <Link
@@ -92,7 +90,7 @@ export default function Header() {
           />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => {
             const isActive = activeId === link.id;
             return (
@@ -133,7 +131,7 @@ export default function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileOpen}
-            className="lg:hidden text-white/80 hover:text-white p-2 rounded-full active:scale-[0.95] transition-[transform,color] duration-150 cursor-pointer"
+            className="md:hidden text-white/80 hover:text-white p-2 rounded-full active:scale-[0.95] transition-[transform,color] duration-150 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -141,7 +139,7 @@ export default function Header() {
       </nav>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40 md:hidden">
           <div
             className="absolute inset-0 bg-black/75 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}

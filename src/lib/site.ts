@@ -3,7 +3,7 @@ export const site = {
   legalSubtitle: "Technology Solutions",
   tagline: "Transformamos procesos en soluciones digitales.",
   description:
-    "Desarrollamos software a medida, automatizaciones con n8n e integraciones con IA para ayudar a empresas y negocios a optimizar procesos y escalar sus operaciones.",
+    "Desarrollamos software a medida, automatizaciones mediante APIs e integraciones con IA para ayudar a empresas y negocios a optimizar procesos y escalar sus operaciones.",
   email: "contacto@jax.pe",
   linkedinUrl: "https://linkedin.com",
   githubUrl: "https://github.com",
@@ -43,10 +43,10 @@ export const services: ServiceLine[] = [
     badge: "Alta demanda",
     featured: true,
     summary:
-      "Eliminamos tareas manuales repetitivas conectando tus herramientas actuales mediante APIs, flujos en n8n e inteligencia artificial.",
+      "Eliminamos tareas manuales repetitivas conectando tus herramientas actuales mediante APIs, webhooks e inteligencia artificial.",
     items: [
-      "Flujos automatizados con n8n",
       "Integraciones entre plataformas vía API",
+      "Automatización de tareas repetitivas",
       "Notificaciones y reportes automáticos",
       "Integraciones prácticas con IA",
     ],
@@ -134,85 +134,53 @@ export const caseStudies: CaseStudy[] = [
     code: "CB-03",
     title: "Automatizaciones e Integraciones",
     category: "automatizacion",
-    categoryLabel: "n8n & APIs",
+    categoryLabel: "APIs & IA",
     status: "Soluciones implementables",
     sector: "Pymes y servicios",
     summary:
-      "Flujos automatizados con n8n, webhooks y APIs para conectar formularios, WhatsApp, CRM, hojas de cálculo y asistentes con IA.",
+      "Conexión automática entre formularios, WhatsApp, CRM, hojas de cálculo y asistentes con IA mediante APIs y webhooks.",
     problem:
       "Equipos comerciales y administrativos invertían horas diarias copiando datos entre formularios, correos, WhatsApp y hojas de cálculo.",
     solution:
-      "Orquestación de flujos en n8n con validaciones, webhooks y enriquecimiento con IA para registrar leads, emitir alertas y generar resúmenes automáticos.",
+      "Servicios backend y webhooks personalizados con validaciones y enriquecimiento con IA para registrar leads, emitir alertas y generar resúmenes automáticos.",
     features: [
       "Captura automática de leads a CRM / Sheets",
       "Alertas inmediatas por WhatsApp o correo",
       "Sincronización entre sistemas vía API REST",
       "Clasificación y resumen de mensajes con IA",
     ],
-    stack: ["n8n", "Webhooks", "REST APIs", "OpenAI / Gemini", "JSON"],
+    stack: ["REST APIs", "Webhooks", "Node.js", "OpenAI / Gemini", "JSON"],
     outcome:
       "Reduce drásticamente tareas manuales repetitivas y tiempos de respuesta al cliente.",
   },
 ];
 
-export interface PricingItem {
-  id: string;
-  name: string;
-  range: string;
-  timeline: string;
-  scope: string;
-  minPrice: number;
-}
-
-export const pricingCatalog: PricingItem[] = [
+export const solutionTypes = [
   {
     id: "landing",
-    name: "Landing page",
-    range: "S/350 – 700",
-    timeline: "5 a 7 días",
-    scope: "Diseño profesional, responsive, optimizada para captación y WhatsApp.",
-    minPrice: 350,
-  },
-  {
-    id: "web-corporativa",
-    name: "Web empresarial",
-    range: "S/700 – 1,500",
-    timeline: "1 a 2 semanas",
-    scope: "Múltiples secciones, catálogo o portafolio, formulario y SEO técnico base.",
-    minPrice: 700,
-  },
-  {
-    id: "automatizacion",
-    name: "Automatización sencilla",
-    range: "S/250 – 600",
-    timeline: "3 a 5 días",
-    scope: "Flujo en n8n conectando 2 a 3 herramientas con notificaciones automáticas.",
-    minPrice: 250,
-  },
-  {
-    id: "integracion-api",
-    name: "Integración de API",
-    range: "S/300 – 900",
-    timeline: "4 a 7 días",
-    scope: "Conexión entre plataformas, webhooks, transformación de datos y pruebas.",
-    minPrice: 300,
+    name: "Landing page o web corporativa",
+    timeline: "Entrega ágil",
+    scope: "Sitio profesional, responsive y optimizado para captar clientes y consultas directas.",
   },
   {
     id: "sistema-admin",
-    name: "Sistema administrativo",
-    range: "Desde S/1,500",
-    timeline: "3 a 5 semanas",
-    scope: "Módulos de inventario, ventas, pedidos o gestión interna con roles.",
-    minPrice: 1500,
+    name: "Sistema web administrativo",
+    timeline: "Por hitos",
+    scope: "Módulos a medida para inventario, ventas, pedidos, reportes y control de roles.",
+  },
+  {
+    id: "integracion-api",
+    name: "Integración de APIs y automatización",
+    timeline: "A medida",
+    scope: "Conexión entre tus plataformas actuales, webhooks, alertas y flujos asistidos con IA.",
+  },
+  {
+    id: "consultoria",
+    name: "Digitalización y soporte evolutivo",
+    timeline: "Continuo",
+    scope: "Diagnóstico de procesos, mejoras sobre sistemas existentes y mantenimiento.",
   },
 ];
-
-export const maintenancePlan = {
-  name: "Mantenimiento mensual",
-  range: "Desde S/100 / mes",
-  description:
-    "Monitoreo, respaldos, ajustes menores y soporte continuo como servicio independiente.",
-};
 
 export function whatsappUrl(message?: string): string | null {
   if (!site.whatsapp) return null;

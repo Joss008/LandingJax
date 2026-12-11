@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
-import { caseStudies, services, site, whatsappUrl } from "@/lib/site";
+import { services, site, whatsappUrl } from "@/lib/site";
 
 export default function Footer() {
   const wa = whatsappUrl("Hola JAX, me gustaría consultar por un proyecto.");
@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-scene-900 border-t border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
           <div className="col-span-2 lg:col-span-1">
             <div className="mb-4">
               <Image
@@ -20,7 +20,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-ink-mute text-sm leading-relaxed mb-5 max-w-xs">
-              {site.tagline} Software a medida, automatizaciones con n8n e integraciones con IA.
+              {site.tagline} Software a medida, automatizaciones mediante APIs e integraciones con IA.
             </p>
             <div className="flex items-center gap-2.5">
               <a
@@ -45,12 +45,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-ink font-semibold text-sm mb-4">Servicios</h4>
+            <h4 className="text-ink font-semibold text-sm mb-4">Soluciones</h4>
             <ul className="space-y-2.5">
               {services.map((service) => (
                 <li key={service.code}>
                   <a
-                    href="#servicios"
+                    href="#soluciones"
                     className="text-ink-mute text-sm hover:text-ink transition-colors duration-150"
                   >
                     {service.title}
@@ -59,28 +59,12 @@ export default function Footer() {
               ))}
               <li>
                 <a
-                  href="#cotizacion"
+                  href="#faq"
                   className="text-accent text-sm font-medium hover:underline transition-colors duration-150"
                 >
-                  Estimador de inversión
+                  Preguntas frecuentes
                 </a>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-ink font-semibold text-sm mb-4">Portafolio</h4>
-            <ul className="space-y-2.5">
-              {caseStudies.map((item) => (
-                <li key={item.code}>
-                  <a
-                    href="#portafolio"
-                    className="text-ink-mute text-sm hover:text-ink transition-colors duration-150"
-                  >
-                    {item.title}
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -122,14 +106,14 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {site.name} — {site.legalSubtitle}. Todos los derechos reservados.
           </p>
           <div className="flex gap-5 text-xs text-ink-mute">
-            <a href="#servicios" className="hover:text-ink transition-colors duration-150">
-              Servicios
+            <a href="#nosotros" className="hover:text-ink transition-colors duration-150">
+              Nosotros
             </a>
-            <a href="#portafolio" className="hover:text-ink transition-colors duration-150">
-              Portafolio
+            <a href="#soluciones" className="hover:text-ink transition-colors duration-150">
+              Soluciones
             </a>
-            <a href="#cotizacion" className="hover:text-ink transition-colors duration-150">
-              Inversión
+            <a href="#faq" className="hover:text-ink transition-colors duration-150">
+              FAQ
             </a>
             <a href="#contacto" className="hover:text-ink transition-colors duration-150">
               Contacto

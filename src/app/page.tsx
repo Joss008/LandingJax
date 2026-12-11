@@ -1,43 +1,37 @@
-import { ArrowUpRight, Bot, Check, Code2, Compass } from "lucide-react";
+import { ArrowUpRight, Bot, Check, Code2, Compass, ShieldCheck, Sparkles, Workflow } from "lucide-react";
+import ConnectedArchitecture from "@/components/ConnectedArchitecture";
 import ContactSection from "@/components/ContactSection";
 import FaqSection from "@/components/FaqSection";
-import IntegrationSection from "@/components/IntegrationSection";
 import ParticleMascot from "@/components/ParticleMascot";
-import PortfolioSection from "@/components/PortfolioSection";
-import QuoteSection from "@/components/QuoteSection";
 import { services, site } from "@/lib/site";
 
-const metrics = [
-  { value: "3", label: "Líneas de solución" },
-  { value: "40%", label: "Adelanto para iniciar" },
-  { value: "n8n + IA", label: "Automatización operativa" },
-  { value: "100%", label: "Alcance definido por escrito" },
-];
+const serviceIcons = [Code2, Bot, Compass];
 
-const processSteps = [
+const aboutPillars = [
   {
     num: "01",
-    title: "Diagnóstico claro",
-    desc: "Entendemos tu proceso actual, cuellos de botella y definimos un alcance cerrado con entregables y plazos.",
+    title: "Software a la medida",
+    desc: "Diseñamos sistemas web y paneles operativos pensados exactamente para el flujo de tu negocio, sin plantillas rígidas.",
+    icon: Code2,
   },
   {
     num: "02",
-    title: "Desarrollo e integración",
-    desc: "Construimos el software o flujo automatizado con entregas parciales verificables para tu tranquilidad.",
+    title: "APIs e Inteligencia Artificial",
+    desc: "Conectamos tus herramientas mediante APIs y webhooks para automatizar tareas repetitivas y acelerar respuestas.",
+    icon: Workflow,
   },
   {
     num: "03",
-    title: "Puesta en marcha",
-    desc: "Desplegamos la solución, capacitamos a tu equipo y ofrecemos mantenimiento continuo si lo necesitas.",
+    title: "Entregas claras por hitos",
+    desc: "Trabajamos con alcance definido por escrito, avances verificables y acompañamiento cercano desde el diagnóstico hasta producción.",
+    icon: ShieldCheck,
   },
 ];
-
-const serviceIcons = [Code2, Bot, Compass];
 
 export default function Home() {
   return (
     <div>
-      {/* HERO */}
+      {/* 1. INICIO */}
       <section
         id="inicio"
         className="relative w-full min-h-[calc(100vh-4rem)] flex items-center overflow-hidden scroll-mt-16 bg-scene-950 bg-grid-dark border-b border-line"
@@ -69,27 +63,26 @@ export default function Home() {
 
               <p className="text-ink-soft text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 En <strong className="font-semibold text-white">JAX</strong> desarrollamos
-                software a medida, automatizaciones con n8n e integraciones con IA para que
+                software a medida, automatizaciones mediante APIs e integraciones con IA para que
                 empresas y pymes operen con orden, velocidad y control.
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
                 <a
-                  href="#cotizacion"
+                  href="#contacto"
                   className="inline-flex items-center gap-2 bg-white hover:bg-silver text-obsidian font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out glow-silver"
                 >
                   <span>Cotizar proyecto</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="#portafolio"
+                  href="#soluciones"
                   className="inline-flex items-center gap-2 bg-scene-900 border border-line-strong text-ink hover:bg-scene-800 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out"
                 >
-                  <span>Ver portafolio</span>
+                  <span>Ver soluciones</span>
                 </a>
               </div>
 
-              {/* KPI Strip inspirado en inel.pe */}
               <div className="pt-6 border-t border-line grid grid-cols-2 gap-6 max-w-md mx-auto lg:mx-0">
                 <div>
                   <p
@@ -99,7 +92,7 @@ export default function Home() {
                     3 LÍNEAS
                   </p>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-ink-mute mt-1">
-                    Software · n8n · Consultoría
+                    Software · APIs · Consultoría
                   </p>
                 </div>
                 <div>
@@ -116,7 +109,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Mascota JAX interactiva en partículas (sin card) */}
             <div className="lg:col-span-6 flex flex-col items-center">
               <ParticleMascot />
               <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-ink-mute mt-2 text-center">
@@ -127,34 +119,91 @@ export default function Home() {
         </div>
       </section>
 
-      {/* METRICS */}
-      <section className="bg-scene-900 border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
-            {metrics.map((item) => (
-              <div key={item.label} className="text-center">
-                <p
-                  className="text-2xl sm:text-3xl font-bold text-white tabular-nums"
-                  style={{ fontFamily: "var(--font-display)" }}
+      {/* 2. NOSOTROS */}
+      <section
+        id="nosotros"
+        className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-scene-900 border-b border-line overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-white/[0.04] blur-3xl"
+        />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-5 space-y-5">
+              <span className="font-mono text-xs tracking-[0.18em] uppercase text-ink-soft px-3 py-1 rounded-full liquid-glass-pill inline-flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-white" />
+                <span>Nosotros</span>
+              </span>
+              <h2
+                className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Tecnología accesible con rigor técnico
+              </h2>
+              <div className="section-hairline" />
+              <p className="text-ink-soft text-base leading-relaxed">
+                En <strong className="text-white font-semibold">JAX</strong> ayudamos a negocios,
+                pymes y equipos en crecimiento a resolver problemas operativos reales mediante
+                software personalizado, integraciones y automatización práctica.
+              </p>
+              <p className="text-sm text-ink-mute leading-relaxed">
+                Priorizamos soluciones claras que se adapten a tu forma de trabajar, evitando
+                sistemas complejos que nadie usa.
+              </p>
+              <div className="pt-2">
+                <a
+                  href="#soluciones"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-silver transition-colors duration-150"
                 >
-                  {item.value}
-                </p>
-                <p className="text-ink-mute text-xs sm:text-sm mt-1">{item.label}</p>
+                  <span>Explorar nuestras soluciones</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
               </div>
-            ))}
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              {aboutPillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.num}
+                    className="liquid-glass liquid-glass-interactive rounded-2xl p-5 sm:p-6 flex items-start gap-4 sm:gap-5"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-scene-800 border border-line flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2.5 mb-1">
+                        <span className="font-mono text-xs text-ink-mute tabular-nums">
+                          {pillar.num}
+                        </span>
+                        <h3
+                          className="text-lg sm:text-xl font-bold text-white"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          {pillar.title}
+                        </h3>
+                      </div>
+                      <p className="text-sm text-ink-soft leading-relaxed">{pillar.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SERVICIOS */}
+      {/* 3. SOLUCIONES */}
       <section
-        id="servicios"
+        id="soluciones"
         className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-scene-950 border-b border-line"
       >
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-14">
             <span className="font-mono text-xs tracking-[0.18em] uppercase text-ink-soft block mb-3">
-              Líneas comerciales
+              Soluciones
             </span>
             <h2
               className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink"
@@ -164,12 +213,12 @@ export default function Home() {
             </h2>
             <div className="section-hairline mt-5 mb-5" />
             <p className="text-ink-soft text-base leading-relaxed">
-              Priorizamos soluciones concretas que generan retorno operativo: software a medida y
-              automatización de procesos, respaldados por asesoría técnica clara.
+              Tres líneas enfocadas en impacto operativo: software a medida, integración de sistemas
+              mediante APIs y acompañamiento digital.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
             {services.map((service, idx) => {
               const Icon = serviceIcons[idx] ?? Code2;
               return (
@@ -221,59 +270,15 @@ export default function Home() {
               );
             })}
           </div>
+
+          <ConnectedArchitecture />
         </div>
       </section>
 
-      {/* PORTAFOLIO */}
-      <PortfolioSection />
-
-      {/* INTEGRACIÓN DE OPERACIONES */}
-      <IntegrationSection />
-
-      {/* PROCESO DE TRABAJO */}
-      <section className="bg-scene-900 border-b border-line py-20 sm:py-24 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-xl mb-12">
-            <span className="font-mono text-xs tracking-[0.18em] uppercase text-ink-soft block mb-3">
-              Metodología
-            </span>
-            <h2
-              className="text-3xl sm:text-4xl font-bold tracking-tight text-white"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Cómo trabajamos cada proyecto
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {processSteps.map((step) => (
-              <div
-                key={step.num}
-                className="liquid-glass liquid-glass-interactive rounded-2xl p-6 sm:p-7"
-              >
-                <span className="font-mono text-sm font-semibold text-white block mb-3 tabular-nums">
-                  {step.num}
-                </span>
-                <h3
-                  className="text-xl font-bold text-white mb-2"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {step.title}
-                </h3>
-                <p className="text-sm text-ink-soft leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* COTIZACIÓN / INVERSIÓN */}
-      <QuoteSection />
-
-      {/* PREGUNTAS FRECUENTES */}
+      {/* 4. FAQ */}
       <FaqSection />
 
-      {/* CONTACTO */}
+      {/* 5. CONTACTO */}
       <ContactSection />
     </div>
   );

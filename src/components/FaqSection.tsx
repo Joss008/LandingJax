@@ -5,24 +5,24 @@ import { Minus, Plus } from "lucide-react";
 
 const faqs = [
   {
-    q: "¿Cómo funciona el esquema de pago 40% / 30% / 30%?",
-    a: "Iniciamos con un 40% al aprobar la propuesta y el documento de alcance. El 30% intermedio se abona contra un entregable funcional verificable, y el 30% final al entregar y validar el sistema en producción.",
+    q: "¿Cómo trabajan el desarrollo de un proyecto a medida?",
+    a: "Empezamos con un diagnóstico de tu operación y definimos por escrito el alcance, funcionalidades y entregables. Avanzamos por hitos verificables para que valides cada etapa antes de pasar a producción.",
   },
   {
-    q: "¿Cuál es la diferencia entre los proyectos demostrativos y un sistema a medida?",
-    a: "Los casos como AgroAlerta o Delivery App muestran nuestra arquitectura y capacidad técnica en módulos reales. Cuando contratas un desarrollo a medida, adaptamos o construimos desde cero los flujos específicos de tu negocio.",
+    q: "¿Cómo se define el presupuesto de una solución?",
+    a: "Cada proyecto se cotiza según su alcance real, nivel de integración y complejidad técnica. No usamos tarifas infladas ni cobros ocultos: recibes una propuesta clara antes de iniciar.",
   },
   {
-    q: "¿Los precios incluyen dominio, hosting o consumo de APIs de IA?",
-    a: "No. Para total transparencia, los servicios externos (dominio, servidor/hosting o créditos de APIs) se detallan por separado y quedan a nombre del cliente para que siempre tengas el control total de tu infraestructura.",
+    q: "¿Los costos de dominio, hosting o APIs de IA están incluidos?",
+    a: "Los servicios externos (dominio, servidor/hosting o consumo de APIs) se detallan por separado y quedan registrados a nombre de tu empresa para que siempre tengas el control total de tu infraestructura.",
   },
   {
     q: "¿Pueden integrar herramientas que ya usamos como Excel, WhatsApp o un CRM?",
-    a: "Sí. Mediante n8n, webhooks y APIs REST conectamos formularios, hojas de cálculo, WhatsApp Business, correos y bases de datos sin obligarte a cambiar toda tu operación de un día para otro.",
+    a: "Sí. Mediante APIs REST, webhooks y servicios backend conectamos formularios, hojas de cálculo, WhatsApp Business, correos y bases de datos sin obligarte a cambiar toda tu operación de golpe.",
   },
   {
-    q: "¿Qué incluye el mantenimiento mensual opcional?",
-    a: "El mantenimiento (desde S/100/mes) es un servicio independiente que cubre monitoreo preventivo, respaldos, actualizaciones de seguridad y ajustes menores continuos para que tu sistema opere sin interrupciones.",
+    q: "¿Ofrecen soporte y mantenimiento después de la entrega?",
+    a: "Sí. Contamos con acompañamiento post-entrega y planes opcionales de mantenimiento evolutivo para monitoreo, respaldos, actualizaciones de seguridad y nuevas mejoras.",
   },
 ];
 
