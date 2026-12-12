@@ -2,7 +2,9 @@ import { ArrowUpRight, Bot, Check, Code2, Compass, ShieldCheck, Sparkles, Workfl
 import ConnectedArchitecture from "@/components/ConnectedArchitecture";
 import ContactSection from "@/components/ContactSection";
 import FaqSection from "@/components/FaqSection";
+import HeroBurnHeadline from "@/components/HeroBurnHeadline";
 import ParticleMascot from "@/components/ParticleMascot";
+import StackMarquee from "@/components/StackMarquee";
 import { services, site } from "@/lib/site";
 
 const serviceIcons = [Code2, Bot, Compass];
@@ -53,13 +55,7 @@ export default function Home() {
                 <span>{site.location}</span>
               </div>
 
-              <h1
-                className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-ink"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                <span className="block">Transformamos procesos</span>
-                <span className="block mt-1 metallic-text">en soluciones digitales.</span>
-              </h1>
+              <HeroBurnHeadline />
 
               <p className="text-ink-soft text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 En <strong className="font-semibold text-white">JAX</strong> desarrollamos
@@ -77,9 +73,15 @@ export default function Home() {
                 </a>
                 <a
                   href="#soluciones"
-                  className="inline-flex items-center gap-2 bg-scene-900 border border-line-strong text-ink hover:bg-scene-800 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out"
+                  className="group/btn relative overflow-hidden inline-flex items-center gap-2 bg-scene-900 border border-line-strong text-ink font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full active:scale-[0.96] transition-[transform,border-color] duration-150 ease-out"
                 >
-                  <span>Ver soluciones</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 origin-right scale-x-0 bg-white transition-transform duration-200 ease-out group-hover/btn:origin-left group-hover/btn:scale-x-100"
+                  />
+                  <span className="relative z-10 transition-colors duration-200 group-hover/btn:text-obsidian">
+                    Ver soluciones
+                  </span>
                 </a>
               </div>
 
@@ -272,6 +274,7 @@ export default function Home() {
           </div>
 
           <ConnectedArchitecture />
+          <StackMarquee />
         </div>
       </section>
 

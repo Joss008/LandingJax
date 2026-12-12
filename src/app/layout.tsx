@@ -26,6 +26,19 @@ export const metadata: Metadata = {
   title: `${site.name} — ${site.legalSubtitle}`,
   description: site.description,
   icons: { icon: "/logo-icon.png" },
+  openGraph: {
+    title: `${site.name} — ${site.legalSubtitle}`,
+    description: site.description,
+    type: "website",
+    locale: "es_PE",
+    images: [{ url: "/logo.png", width: 1107, height: 364, alt: "JAX Technology Solutions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.legalSubtitle}`,
+    description: site.description,
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({
