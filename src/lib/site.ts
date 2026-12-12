@@ -9,8 +9,8 @@ export const site = {
   githubUrl: "https://github.com",
   // Número con código de país sin "+" ni espacios (ej: "51987654321" para Perú).
   // Déjalo vacío "" si prefieres usar correo hasta habilitar WhatsApp Business.
-  whatsapp: "51999999999",
-  location: "Lima, Perú · Atención nacional e internacional",
+  whatsapp: "51914713058",
+  location: "Cañete,Lima, Perú",
 };
 
 export interface ServiceLine {
@@ -53,7 +53,7 @@ export const services: ServiceLine[] = [
   },
   {
     code: "03",
-    title: "Consultoría y soluciones digitales",
+    title: "Soluciones digitales",
     badge: "Acompañamiento",
     summary:
       "Acompañamos la digitalización ordenada de pequeños negocios y pymes, optimizando procesos antes de escribir código.",
