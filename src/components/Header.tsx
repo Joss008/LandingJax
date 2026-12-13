@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import MetallicPaint from "@/components/MetallicPaint";
 import { site, whatsappUrl } from "@/lib/site";
 
 const navLinks = [
@@ -74,20 +74,30 @@ export default function Header() {
       >
         <Link
           href="#inicio"
+          aria-label="JAX Technology Solutions"
           className="flex items-center group focus:outline-none shrink-0"
         >
-          <Image
-            src="/logo.png"
-            alt="JAX Technology Solutions"
-            width={220}
-            height={72}
-            className={`w-auto object-contain transition-[height,opacity,transform] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.03] ${
+          <div
+            className={`transition-[width,height,opacity,transform] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.03] ${
               scrolled
-                ? "h-8 sm:h-9 opacity-100"
-                : "h-10 sm:h-11 opacity-90 group-hover:opacity-100"
+                ? "w-[104px] sm:w-[116px] h-9 sm:h-10 opacity-100"
+                : "w-[128px] sm:w-[144px] h-11 sm:h-12 opacity-95 group-hover:opacity-100"
             }`}
-            priority
-          />
+          >
+            <MetallicPaint
+              imageSrc="/logo.png"
+              color="#ffffff"
+              density={2.2}
+              softness={0.12}
+              dispersion={0.08}
+              distortion={0.06}
+              edgeBend={0.65}
+              scale={0.92}
+              speed={0.9}
+              mouseTilt={0.6}
+              intro={true}
+            />
+          </div>
         </Link>
 
         <div className="hidden md:flex items-center gap-1">

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
+import MetallicPaint from "@/components/MetallicPaint";
 import { services, site, whatsappUrl } from "@/lib/site";
 
 export default function Footer() {
@@ -10,13 +10,19 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
           <div className="col-span-2 lg:col-span-1">
-            <div className="mb-4">
-              <Image
-                src="/logo.png"
-                alt="JAX Technology Solutions"
-                width={220}
-                height={72}
-                className="w-40 h-auto object-contain"
+            <div className="mb-4 w-44 h-14">
+              <MetallicPaint
+                imageSrc="/logo.png"
+                color="#ffffff"
+                density={2}
+                softness={0.14}
+                dispersion={0.06}
+                distortion={0.05}
+                edgeBend={0.6}
+                scale={0.92}
+                speed={0.7}
+                mouseTilt={0.5}
+                intro={false}
               />
             </div>
             <p className="text-ink-mute text-sm leading-relaxed mb-5 max-w-xs">
