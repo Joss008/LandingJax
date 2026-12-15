@@ -80,21 +80,21 @@ export default function Header() {
           <div
             className={`transition-[width,height,opacity,transform] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-[1.03] ${
               scrolled
-                ? "w-[104px] sm:w-[116px] h-9 sm:h-10 opacity-100"
-                : "w-[128px] sm:w-[144px] h-11 sm:h-12 opacity-95 group-hover:opacity-100"
+                ? "w-[120px] sm:w-[136px] h-10 opacity-100"
+                : "w-[144px] sm:w-[164px] h-12 opacity-95 group-hover:opacity-100"
             }`}
           >
             <MetallicPaint
               imageSrc="/logo.png"
               color="#ffffff"
-              density={2.2}
-              softness={0.12}
-              dispersion={0.08}
-              distortion={0.06}
-              edgeBend={0.65}
-              scale={0.92}
-              speed={0.9}
-              mouseTilt={0.6}
+              density={2.0}
+              softness={0.14}
+              dispersion={0.05}
+              distortion={0.05}
+              edgeBend={0.55}
+              scale={0.95}
+              speed={0.85}
+              mouseTilt={0.55}
               intro={true}
             />
           </div>

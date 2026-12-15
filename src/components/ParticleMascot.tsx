@@ -64,7 +64,7 @@ export default function ParticleMascot() {
       offCtx.drawImage(img, 0, 0, drawW, drawH);
 
       const imageData = offCtx.getImageData(0, 0, drawW, drawH).data;
-      const gap = width < 420 ? 5 : 4;
+      const gap = width < 420 ? 4 : 3;
       const nextParticles: Particle[] = [];
 
       for (let py = 0; py < drawH; py += gap) {
@@ -75,7 +75,8 @@ export default function ParticleMascot() {
           const b = imageData[idx + 2];
           const a = imageData[idx + 3];
 
-          if (a < 45) continue;
+          const lum = (r + g + b) / 3;
+          if (a < 45 || lum < 45) continue;
 
           const originX = offsetX + px;
           const originY = offsetY + py;
@@ -84,8 +85,7 @@ export default function ParticleMascot() {
           const angle = Math.atan2(py - drawH / 2, px - drawW / 2) + 1.4;
           const scatter = prefersReducedMotion ? 0 : 70 + ((px * 13 + py * 7) % 140);
 
-          const lum = (r + g + b) / 3;
-          const alpha = Math.min(1, (a / 255) * (lum > 180 ? 1 : 0.9));
+          const alpha = Math.min(1, (a / 255) * (lum > 180 ? 1 : 0.92));
 
           nextParticles.push({
             x: originX + Math.cos(angle) * scatter,
@@ -94,7 +94,7 @@ export default function ParticleMascot() {
             originY,
             vx: 0,
             vy: 0,
-            size: lum > 225 ? 1.85 : 1.45,
+            size: lum > 220 ? 2.0 : 1.55,
             color: `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`,
             phase: (px + py) * 0.03,
           });

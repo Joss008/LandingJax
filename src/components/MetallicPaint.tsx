@@ -337,6 +337,16 @@ const drawImageSource = async (src: string): Promise<HTMLCanvasElement | null> =
       data.data[i + 3] = Math.round(clamp((250 - light) / 30, 0, 1) * 255);
     }
     ctx.putImageData(data, 0, 0);
+  } else {
+    // Keep only bright/metallic strokes so dark outlines & black interiors stay transparent
+    for (let i = 0; i < data.data.length; i += 4) {
+      const a = data.data[i + 3];
+      if (a === 0) continue;
+      const lum = 0.299 * data.data[i] + 0.587 * data.data[i + 1] + 0.114 * data.data[i + 2];
+      const lumAlpha = clamp((lum - 38) / 55, 0, 1);
+      data.data[i + 3] = Math.round(a * lumAlpha);
+    }
+    ctx.putImageData(data, 0, 0);
   }
   return canvas;
 };
