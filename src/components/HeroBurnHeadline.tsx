@@ -81,7 +81,7 @@ export default function HeroBurnHeadline() {
       <span className="block mt-1 -m-[0.12em] p-[0.12em] overflow-hidden">
         <span
           key={phraseIndex}
-          className="inline-block text-silver"
+          className="inline-block text-accent-hover"
         >
           <BurnText
             text={currentPhrase}

@@ -108,14 +108,14 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={`relative px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
-                  isActive ? "text-white" : "text-white/65 hover:text-white"
+                  isActive ? "text-ink" : "text-ink-mute hover:text-ink"
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.65)]"
+                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full bg-accent shadow-[0_0_10px_rgba(56,189,248,0.65)]"
                   />
                 )}
               </a>
@@ -128,7 +128,7 @@ export default function Header() {
             href={contactHref}
             target={contactHref.startsWith("http") ? "_blank" : undefined}
             rel={contactHref.startsWith("http") ? "noopener noreferrer" : undefined}
-            className={`hidden md:inline-flex items-center gap-1.5 bg-white text-obsidian rounded-full font-semibold hover:bg-silver active:scale-[0.97] transition-[transform,background-color,padding,font-size] duration-200 ease-out glow-silver ${
+            className={`hidden md:inline-flex items-center gap-1.5 bg-accent text-obsidian rounded-full font-semibold hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color,padding,font-size] duration-200 ease-out glow-accent ${
               scrolled ? "px-4 py-1.5 text-xs" : "px-5 py-2 text-sm"
             }`}
           >
@@ -141,7 +141,7 @@ export default function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileOpen}
-            className="md:hidden text-white/80 hover:text-white p-2 rounded-full active:scale-[0.95] transition-[transform,color] duration-150 cursor-pointer"
+            className="md:hidden text-ink-soft hover:text-ink p-2 rounded-full active:scale-[0.95] transition-[transform,color] duration-150 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -151,10 +151,10 @@ export default function Header() {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div
-            className="absolute inset-0 bg-black/75 backdrop-blur-xs"
+            className="absolute inset-0 bg-obsidian/80 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute top-20 left-4 right-4 bg-scene-900/95 backdrop-blur-xl border border-white/15 rounded-2xl p-6 space-y-2 shadow-2xl">
+          <div className="absolute top-20 left-4 right-4 bg-scene-900/95 backdrop-blur-xl border border-line-strong rounded-2xl p-6 space-y-2 shadow-2xl">
             {navLinks.map((link) => {
               const isActive = activeId === link.id;
               return (
@@ -164,8 +164,8 @@ export default function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={`block py-2.5 px-3 rounded-xl text-base font-medium transition-colors duration-150 ${
                     isActive
-                      ? "bg-white/10 text-white"
-                      : "text-ink-soft hover:text-white hover:bg-white/5"
+                      ? "bg-accent-soft text-accent"
+                      : "text-ink-soft hover:text-ink hover:bg-scene-800/80"
                   }`}
                 >
                   {link.label}
@@ -178,7 +178,7 @@ export default function Header() {
                 target={contactHref.startsWith("http") ? "_blank" : undefined}
                 rel={contactHref.startsWith("http") ? "noopener noreferrer" : undefined}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 bg-white text-obsidian py-3 rounded-full font-semibold text-sm active:scale-[0.98] transition-transform duration-150"
+                className="flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-obsidian py-3 rounded-full font-semibold text-sm active:scale-[0.98] transition-[transform,background-color] duration-150"
               >
                 <span>Cotizar proyecto</span>
                 <ArrowUpRight className="w-4 h-4" />

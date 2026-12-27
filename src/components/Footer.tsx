@@ -6,7 +6,7 @@ export default function Footer() {
   const wa = whatsappUrl("Hola JAX, me gustaría consultar por un proyecto.");
 
   return (
-    <footer className="bg-scene-900 border-t border-line">
+    <footer className="bg-lead-surface border-t border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
           <div className="col-span-2 lg:col-span-1">
@@ -34,7 +34,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="px-3 py-1.5 rounded-full bg-scene-800 border border-line text-xs font-medium text-ink-soft hover:text-ink hover:border-line-strong transition-colors duration-150"
+                className="px-3 py-1.5 rounded-full bg-scene-950/75 border border-line text-xs font-medium text-ink-soft hover:text-ink hover:border-line-strong transition-colors duration-150"
               >
                 LinkedIn
               </a>
@@ -43,7 +43,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="px-3 py-1.5 rounded-full bg-scene-800 border border-line text-xs font-medium text-ink-soft hover:text-ink hover:border-line-strong transition-colors duration-150"
+                className="px-3 py-1.5 rounded-full bg-scene-950/75 border border-line text-xs font-medium text-ink-soft hover:text-ink hover:border-line-strong transition-colors duration-150"
               >
                 GitHub
               </a>
@@ -66,7 +66,7 @@ export default function Footer() {
               <li>
                 <a
                   href="#faq"
-                  className="text-accent text-sm font-medium hover:underline transition-colors duration-150"
+                  className="text-accent hover:text-accent-hover text-sm font-medium hover:underline transition-colors duration-150"
                 >
                   Preguntas frecuentes
                 </a>
@@ -78,7 +78,7 @@ export default function Footer() {
             <h4 className="text-ink font-semibold text-sm mb-4">Contacto</h4>
             <ul className="space-y-3 text-sm text-ink-mute">
               <li className="flex items-start gap-2">
-                <Mail className="w-4 h-4 mt-0.5 shrink-0 text-ink-soft" />
+                <Mail className="w-4 h-4 mt-0.5 shrink-0 text-accent" />
                 <a
                   href={`mailto:${site.email}`}
                   className="hover:text-ink transition-colors duration-150 break-all"
@@ -87,7 +87,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-ink-soft" />
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-accent" />
                 <span>{site.location}</span>
               </li>
               {wa && (
@@ -96,7 +96,7 @@ export default function Footer() {
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-ink font-medium hover:text-accent transition-colors duration-150"
+                    className="inline-flex items-center gap-1.5 text-accent font-medium hover:text-accent-hover transition-colors duration-150"
                   >
                     <span>WhatsApp Business</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

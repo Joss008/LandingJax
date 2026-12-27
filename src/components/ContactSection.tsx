@@ -30,25 +30,21 @@ export default function ContactSection() {
   return (
     <section
       id="contacto"
-      className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-scene-950 overflow-hidden"
+      className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-obsidian-depth overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:22px_22px] opacity-40"
-      />
-
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <span className="font-mono text-xs tracking-[0.18em] uppercase text-ink-soft px-3 py-1 rounded-full bg-scene-900 border border-line inline-block">
+            <span className="font-mono text-xs tracking-[0.18em] uppercase text-accent inline-block">
               Contacto
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink leading-[1.08]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Hablemos de tu operación
             </h2>
+            <div className="section-hairline" />
             <p className="text-ink-soft text-base leading-relaxed">
               Atendemos negocios y pymes en Perú (tiendas, restaurantes, distribuidoras, agro) y
               equipos internacionales que buscan desarrollo externo y automatización confiable.
@@ -59,7 +55,7 @@ export default function ContactSection() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
                   Tiempo de respuesta
                 </p>
-                <p className="text-white font-semibold text-base mt-0.5 tabular-nums">
+                <p className="text-ink font-semibold text-base mt-0.5 tabular-nums">
                   &lt; 24 horas hábiles
                 </p>
               </div>
@@ -67,9 +63,9 @@ export default function ContactSection() {
               <div className="flex flex-col gap-2.5 pt-1">
                 <a
                   href={`mailto:${site.email}`}
-                  className="inline-flex items-center gap-2.5 text-sm text-ink-soft hover:text-white transition-colors duration-150"
+                  className="inline-flex items-center gap-2.5 text-sm text-ink-soft hover:text-ink transition-colors duration-150"
                 >
-                  <Mail className="w-4 h-4 text-silver" />
+                  <Mail className="w-4 h-4 text-accent" />
                   <span className="font-mono">{site.email}</span>
                 </a>
                 {whatsappUrl() && (
@@ -77,11 +73,11 @@ export default function ContactSection() {
                     href={whatsappUrl("Hola JAX, quiero consultar por un proyecto.") ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 text-sm text-ink-soft hover:text-white transition-colors duration-150"
+                    className="inline-flex items-center gap-2.5 text-sm text-ink-soft hover:text-ink transition-colors duration-150"
                   >
-                    <MessageSquare className="w-4 h-4 text-silver" />
+                    <MessageSquare className="w-4 h-4 text-accent" />
                     <span className="font-mono">WhatsApp Business directo</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-accent" />
                   </a>
                 )}
               </div>
@@ -99,12 +95,12 @@ export default function ContactSection() {
               />
               <div className="flex items-center justify-between gap-4">
                 <h3
-                  className="text-xl sm:text-2xl font-bold text-white"
+                  className="text-xl sm:text-2xl font-bold text-ink"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   Cuéntanos sobre tu proyecto
                 </h3>
-                <span className="font-mono text-[11px] text-ink-mute">SIN COMPROMISO</span>
+                <span className="font-mono text-[11px] text-accent/90">SIN COMPROMISO</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -122,7 +118,7 @@ export default function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Tu nombre completo"
-                    className="w-full px-4 py-3 rounded-xl bg-scene-950 border border-line text-sm text-white placeholder:text-ink-mute/60 focus:outline-none focus:border-white/50 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-scene-950/90 border border-line text-sm text-ink placeholder:text-ink-mute/65 focus:outline-none focus:border-accent-line transition-colors"
                   />
                 </div>
                 <div>
@@ -139,7 +135,7 @@ export default function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nombre@empresa.com"
-                    className="w-full px-4 py-3 rounded-xl bg-scene-950 border border-line text-sm text-white placeholder:text-ink-mute/60 focus:outline-none focus:border-white/50 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-scene-950/90 border border-line text-sm text-ink placeholder:text-ink-mute/65 focus:outline-none focus:border-accent-line transition-colors"
                   />
                 </div>
               </div>
@@ -157,7 +153,7 @@ export default function ContactSection() {
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Ej. Distribuidora, agroindustria, restaurante, startup"
-                  className="w-full px-4 py-3 rounded-xl bg-scene-950 border border-line text-sm text-white placeholder:text-ink-mute/60 focus:outline-none focus:border-white/50 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-scene-950/90 border border-line text-sm text-ink placeholder:text-ink-mute/65 focus:outline-none focus:border-accent-line transition-colors"
                 />
               </div>
 
@@ -175,14 +171,14 @@ export default function ContactSection() {
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="Describe brevemente qué proceso quieres automatizar o qué sistema necesitas..."
-                  className="w-full px-4 py-3 rounded-xl bg-scene-950 border border-line text-sm text-white placeholder:text-ink-mute/60 focus:outline-none focus:border-white/50 transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-scene-950/90 border border-line text-sm text-ink placeholder:text-ink-mute/65 focus:outline-none focus:border-accent-line transition-colors resize-none"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-silver text-obsidian font-semibold text-sm px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out glow-silver cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-obsidian font-semibold text-sm px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out glow-accent cursor-pointer"
                 >
                   <span>Enviar consulta</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -190,7 +186,7 @@ export default function ContactSection() {
 
                 {sent && (
                   <span className="inline-flex items-center gap-1.5 text-xs text-ink-soft">
-                    <CheckCircle2 className="w-4 h-4 text-white" />
+                    <CheckCircle2 className="w-4 h-4 text-accent" />
                     <span>Abriendo canal directo de contacto.</span>
                   </span>
                 )}

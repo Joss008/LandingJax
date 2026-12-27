@@ -31,11 +31,11 @@ export default function StackMarquee() {
               key={`${item.name}-${idx}`}
               className="mr-3.5 flex items-center gap-3 px-4 py-3 rounded-2xl liquid-glass shrink-0"
             >
-              <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-silver">
+              <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-scene-950/85 border border-line text-accent">
                 {item.tag}
               </span>
               <span
-                className="text-sm font-semibold text-white whitespace-nowrap"
+                className="text-sm font-semibold text-ink whitespace-nowrap"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {item.name}

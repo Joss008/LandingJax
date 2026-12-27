@@ -86,6 +86,10 @@ export default function ParticleMascot() {
           const scatter = prefersReducedMotion ? 0 : 70 + ((px * 13 + py * 7) % 140);
 
           const alpha = Math.min(1, (a / 255) * (lum > 180 ? 1 : 0.92));
+          // Subtle cool steel-platinum tint so particles harmonize with the Obsidian + Steel Lead + Ice Cyan palette
+          const tintR = Math.round(r * (lum > 225 ? 0.92 : 0.88));
+          const tintG = Math.round(g * (lum > 225 ? 0.97 : 0.93));
+          const tintB = Math.min(255, Math.round(b * 1.04 + (lum > 225 ? 8 : 6)));
 
           nextParticles.push({
             x: originX + Math.cos(angle) * scatter,
@@ -95,7 +99,7 @@ export default function ParticleMascot() {
             vx: 0,
             vy: 0,
             size: lum > 220 ? 2.0 : 1.55,
-            color: `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`,
+            color: `rgba(${tintR}, ${tintG}, ${tintB}, ${alpha.toFixed(2)})`,
             phase: (px + py) * 0.03,
           });
         }
@@ -225,7 +229,7 @@ export default function ParticleMascot() {
     <div className="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] flex items-center justify-center">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_62%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.11)_0%,rgba(21,28,40,0.28)_38%,transparent_66%)]"
       />
       <canvas
         ref={canvasRef}

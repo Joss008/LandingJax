@@ -91,11 +91,11 @@ export default function ConnectedArchitecture() {
   return (
     <div className="rounded-3xl liquid-glass p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div className="lg:col-span-6 space-y-3">
-        <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-mute block">
+        <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-accent block">
           Arquitectura conectada
         </span>
         <h3
-          className="text-2xl sm:text-3xl font-bold text-white tracking-tight"
+          className="text-2xl sm:text-3xl font-bold text-ink tracking-tight"
           style={{ fontFamily: "var(--font-display)" }}
         >
           {currentArea.headline}
@@ -112,10 +112,10 @@ export default function ConnectedArchitecture() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleSelectArea(area.id)}
-                className={`px-3 py-1.5 rounded-full text-[10px] font-mono tracking-wider transition-[background-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-[10px] font-mono tracking-wider transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${
                   isActive
-                    ? "bg-white text-obsidian font-semibold glow-silver"
-                    : "liquid-glass-pill text-white/80 hover:text-white"
+                    ? "bg-accent text-obsidian font-semibold glow-accent"
+                    : "bg-scene-950/80 border border-line text-ink-soft hover:text-ink hover:border-line-strong"
                 }`}
               >
                 {area.label}
@@ -129,7 +129,7 @@ export default function ConnectedArchitecture() {
           {currentArea.tools.map((tool) => (
             <span
               key={tool}
-              className="px-2.5 py-0.5 rounded-md bg-scene-900/80 border border-line text-ink-soft"
+              className="px-2.5 py-0.5 rounded-md bg-scene-950/85 border border-line text-ink-soft"
             >
               {tool}
             </span>
@@ -149,22 +149,22 @@ export default function ConnectedArchitecture() {
                 onClick={() => setManualLayer(layer.id)}
                 className={`flex items-center justify-between gap-2 px-4 py-3.5 rounded-2xl text-sm transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${
                   isActive
-                    ? "bg-white text-obsidian font-semibold glow-silver"
-                    : "bg-scene-900/80 border border-line text-ink-soft hover:border-line-strong hover:text-white"
+                    ? "bg-accent text-obsidian font-semibold glow-accent"
+                    : "bg-scene-950/80 border border-line text-ink-soft hover:border-line-strong hover:text-ink"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-obsidian" : "text-silver"}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-obsidian" : "text-accent"}`} />
                   <span className="font-medium">{layer.label}</span>
                 </div>
-                {isActive && <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />}
+                {isActive && <span className="w-2 h-2 rounded-full bg-obsidian shrink-0" />}
               </button>
             );
           })}
         </div>
 
-        <div className="px-4 py-3 rounded-2xl bg-scene-900/70 border border-line text-xs sm:text-sm text-ink-soft leading-relaxed">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-white mr-2">
+        <div className="px-4 py-3 rounded-2xl bg-scene-950/80 border border-line text-xs sm:text-sm text-ink-soft leading-relaxed">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-accent mr-2">
             {currentLayer.label}:
           </span>
           {currentLayer.detail}

@@ -76,15 +76,18 @@ function FaqNetworkCanvas() {
         r: n.r,
       }));
 
-      ctx.lineWidth = 0.8;
+      ctx.lineWidth = 0.85;
       for (let i = 0; i < coords.length; i++) {
         for (let j = i + 1; j < coords.length; j++) {
           const dx = coords[i].x - coords[j].x;
           const dy = coords[i].y - coords[j].y;
           const dist = Math.hypot(dx, dy);
           if (dist < 115) {
-            const alpha = (1 - dist / 115) * 0.25;
-            ctx.strokeStyle = `rgba(212, 212, 216, ${alpha.toFixed(3)})`;
+            const alpha = (1 - dist / 115) * 0.28;
+            const isHubEdge = coords[i].r > 2 || coords[j].r > 2;
+            ctx.strokeStyle = isHubEdge
+              ? `rgba(56, 189, 248, ${(alpha * 1.15).toFixed(3)})`
+              : `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(coords[i].x, coords[i].y);
             ctx.lineTo(coords[j].x, coords[j].y);
@@ -94,7 +97,7 @@ function FaqNetworkCanvas() {
       }
 
       for (const c of coords) {
-        ctx.fillStyle = c.r > 2 ? "rgba(255,255,255,0.9)" : "rgba(161,161,170,0.75)";
+        ctx.fillStyle = c.r > 2 ? "rgba(56, 189, 248, 0.92)" : "rgba(203, 213, 225, 0.72)";
         ctx.beginPath();
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
         ctx.fill();
@@ -128,26 +131,27 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-scene-950 border-b border-line"
+      className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-lead-surface border-b border-line"
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
-            <span className="font-mono text-xs tracking-[0.18em] uppercase text-ink-soft px-3 py-1 rounded-full bg-scene-900 border border-line inline-block mb-4">
+            <span className="font-mono text-xs tracking-[0.18em] uppercase text-accent inline-block mb-4">
               Preguntas frecuentes
             </span>
             <h2
-              className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4"
+              className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-4"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Dudas comunes antes de iniciar
             </h2>
+            <div className="section-hairline mb-5" />
             <p className="text-ink-soft text-sm sm:text-base leading-relaxed mb-8">
               Claridad desde el primer mensaje: cómo cotizamos, qué entregamos y cómo protegemos tu
               inversión.
             </p>
 
-            <div className="rounded-2xl liquid-glass overflow-hidden">
+            <div className="rounded-2xl bg-scene-950/75 border border-line overflow-hidden shadow-[inset_0_1px_0_rgba(226,232,240,0.08)]">
               <FaqNetworkCanvas />
             </div>
           </div>
@@ -159,7 +163,7 @@ export default function FaqSection() {
                 <div
                   key={item.q}
                   className={`rounded-2xl liquid-glass liquid-glass-interactive ${
-                    isOpen ? "border-white/30" : ""
+                    isOpen ? "border-line-strong" : ""
                   }`}
                 >
                   <button
@@ -169,7 +173,7 @@ export default function FaqSection() {
                     className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer"
                   >
                     <span
-                      className="text-base sm:text-lg font-semibold text-white"
+                      className="text-base sm:text-lg font-semibold text-ink"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {item.q}
@@ -177,8 +181,8 @@ export default function FaqSection() {
                     <span
                       className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-colors duration-150 ${
                         isOpen
-                          ? "bg-white text-obsidian border-white"
-                          : "bg-scene-800 text-silver border-line"
+                          ? "bg-accent text-obsidian border-accent"
+                          : "bg-scene-950/85 text-silver border-line"
                       }`}
                     >
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
