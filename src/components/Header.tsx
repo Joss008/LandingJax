@@ -115,7 +115,7 @@ export default function Header() {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full bg-accent shadow-[0_0_10px_rgba(56,189,248,0.65)]"
+                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full bg-accent shadow-[0_0_10px_rgba(229,184,105,0.65)]"
                   />
                 )}
               </a>

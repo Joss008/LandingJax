@@ -1,43 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  /* Teoría del color (Regla 60-30-10 · Armonía análoga fría 220°–199°)
-     60% Dominante oscuro: Negro Obsidiana (#07090D)
-     30% Secundario oscuro: Plomo Acero Oscuro (#111722 / #151C28 / #1E2736)
-     10% Acento armónico: Cian Hielo (#38BDF8 / #7DD3FC) */
-  --color-scene-950: #07090d;
-  --color-scene-900: #111722;
-  --color-scene-800: #151c28;
-  --color-scene-700: #1e2736;
-  --color-scene-600: #2a3649;
-  --color-scene-500: #3d4c63;
-  --color-scene-400: #64748b;
-  --color-scene-300: #94a3b8;
-  --color-scene-200: #cbd5e1;
-  --color-scene-100: #e2e8f0;
-  --color-scene-50: #f8fafc;
+  /* Teoría del color (Regla 60-30-10 · Complementario directo: Violeta ~260° ↔ Dorado ~40°)
+     60% Dominante oscuro: Negro Obsidiana con subtono violeta (#08070C)
+     30% Secundario oscuro: Ciruela / Índigo Oscuro (#130E20 / #161124 / #211936)
+     10% Acento complementario: Dorado Champán (#E5B869 / #F2CE88) */
+  --color-scene-950: #08070c;
+  --color-scene-900: #130e20;
+  --color-scene-800: #161124;
+  --color-scene-700: #211936;
+  --color-scene-600: #2f244c;
+  --color-scene-500: #473870;
+  --color-scene-400: #6e608e;
+  --color-scene-300: #9d92b5;
+  --color-scene-200: #d4cee0;
+  --color-scene-100: #e8e4f0;
+  --color-scene-50: #f8f7fb;
 
-  /* Superficies principales oscuras (Obsidiana + Plomo Acero) */
-  --color-obsidian: #07090d;
-  --color-obsidian-soft: #0d1119;
-  --color-lead: #151c28;
-  --color-lead-elevated: #1b2434;
-  --color-obsidian-line: rgba(148, 163, 184, 0.14);
+  /* Superficies principales oscuras (Obsidiana + Ciruela/Índigo Oscuro) */
+  --color-obsidian: #08070c;
+  --color-obsidian-soft: #0f0c18;
+  --color-lead: #161124;
+  --color-lead-elevated: #1e1731;
+  --color-obsidian-line: rgba(196, 181, 253, 0.13);
 
-  /* Tinta platino de alta legibilidad (WCAG AA/AAA sobre fondos oscuros) */
-  --color-ink: #f1f5f9;
-  --color-ink-soft: #cbd5e1;
-  --color-ink-mute: #8a99b0;
-  --color-line: rgba(148, 163, 184, 0.14);
-  --color-line-strong: rgba(148, 163, 184, 0.28);
+  /* Tinta perla neutra de alta legibilidad (WCAG AA/AAA sobre fondos oscuros) */
+  --color-ink: #f5f3f9;
+  --color-ink-soft: #d4cee0;
+  --color-ink-mute: #968fa8;
+  --color-line: rgba(196, 181, 253, 0.13);
+  --color-line-strong: rgba(196, 181, 253, 0.26);
 
-  /* Acento Cian Hielo (10% — foco visual, CTAs y estados activos) */
-  --color-accent: #38bdf8;
-  --color-accent-hover: #7dd3fc;
-  --color-accent-deep: #0ea5e9;
-  --color-accent-soft: rgba(56, 189, 248, 0.12);
-  --color-accent-line: rgba(56, 189, 248, 0.34);
-  --color-silver: #d8e2ee;
+  /* Acento Dorado Champán (10% — complementario directo del morado oscuro) */
+  --color-accent: #e5b869;
+  --color-accent-hover: #f2ce88;
+  --color-accent-deep: #c99947;
+  --color-accent-soft: rgba(229, 184, 105, 0.13);
+  --color-accent-line: rgba(229, 184, 105, 0.38);
+  --color-silver: #dfdbe8;
 
   --font-display: var(--font-space-grotesk), "Inter", system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
@@ -61,8 +61,8 @@ body {
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.28);
-  color: #f8fafc;
+  background: rgba(229, 184, 105, 0.3);
+  color: #f8f7fb;
 }
 
 ::-webkit-scrollbar {
@@ -74,16 +74,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(157, 146, 181, 0.28);
   border-radius: 100px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.55);
+  background: rgba(229, 184, 105, 0.6);
 }
 
 .metallic-text {
-  background: linear-gradient(135deg, #f8fafc 0%, #d8e2ee 42%, #8a99b0 74%, #e2e8f0 100%);
+  background: linear-gradient(135deg, #f8f7fb 0%, #dfdbe8 42%, #968fa8 74%, #e8e4f0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -92,53 +92,53 @@ body {
 .section-hairline {
   width: 52px;
   height: 2px;
-  background: linear-gradient(90deg, var(--color-accent), rgba(148, 163, 184, 0.18));
+  background: linear-gradient(90deg, var(--color-accent), rgba(196, 181, 253, 0.18));
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Textura atmosférica sutil sobre obsidiana (profundidad tonal sin grilla rígida) */
+/* Textura atmosférica sobre Negro Obsidiana (60% dominante con halo ciruela sutil) */
 .bg-obsidian-depth {
   background-color: var(--color-scene-950);
   background-image:
-    radial-gradient(ellipse 70% 55% at 78% 22%, rgba(28, 43, 66, 0.58) 0%, transparent 68%),
-    radial-gradient(ellipse 55% 45% at 15% 12%, rgba(56, 189, 248, 0.065) 0%, transparent 62%),
-    linear-gradient(180deg, rgba(17, 23, 34, 0.35) 0%, rgba(7, 9, 13, 0.96) 100%);
+    radial-gradient(ellipse 70% 55% at 78% 22%, rgba(49, 32, 84, 0.5) 0%, transparent 68%),
+    radial-gradient(ellipse 55% 45% at 14% 12%, rgba(229, 184, 105, 0.055) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(19, 14, 32, 0.36) 0%, rgba(8, 7, 12, 0.97) 100%);
 }
 
-/* Textura tonal para secciones en Plomo Acero Oscuro (30% secundario) */
+/* Textura tonal para secciones en Ciruela / Índigo Oscuro (30% secundario) */
 .bg-lead-surface {
   background-color: var(--color-scene-900);
   background-image:
-    radial-gradient(ellipse 65% 50% at 85% 0%, rgba(42, 54, 73, 0.45) 0%, transparent 66%),
-    linear-gradient(180deg, rgba(21, 28, 40, 0.5) 0%, rgba(17, 23, 34, 0.98) 100%);
+    radial-gradient(ellipse 68% 52% at 84% 0%, rgba(58, 39, 98, 0.44) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(22, 17, 36, 0.56) 0%, rgba(19, 14, 32, 0.98) 100%);
 }
 
 .glow-accent {
-  box-shadow: 0 8px 28px -10px rgba(56, 189, 248, 0.42);
+  box-shadow: 0 8px 28px -10px rgba(229, 184, 105, 0.42);
 }
 
 .glow-silver {
-  box-shadow: 0 10px 28px -12px rgba(56, 189, 248, 0.32);
+  box-shadow: 0 10px 28px -12px rgba(229, 184, 105, 0.32);
 }
 
-/* Superficie de Plomo Acero pulido (30% secundario con profundidad y brillo especular) */
+/* Superficie elevada en Ciruela / Índigo Oscuro pulido (30% secundario) */
 .liquid-glass {
   background: linear-gradient(
     145deg,
-    rgba(27, 36, 52, 0.88) 0%,
-    rgba(21, 28, 40, 0.78) 55%,
-    rgba(17, 23, 34, 0.86) 100%
+    rgba(33, 25, 54, 0.88) 0%,
+    rgba(22, 17, 36, 0.8) 55%,
+    rgba(17, 13, 28, 0.88) 100%
   );
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(196, 181, 253, 0.16);
   box-shadow:
-    inset 0 1px 0 0 rgba(226, 232, 240, 0.14),
-    inset 0 -1px 0 0 rgba(7, 9, 13, 0.45),
-    0 20px 48px -24px rgba(3, 5, 9, 0.9);
+    inset 0 1px 0 0 rgba(232, 228, 240, 0.14),
+    inset 0 -1px 0 0 rgba(8, 7, 12, 0.48),
+    0 20px 48px -24px rgba(4, 3, 8, 0.92);
 }
 
 .liquid-glass-interactive {
@@ -150,33 +150,33 @@ body {
 }
 
 .liquid-glass-interactive:hover {
-  border-color: rgba(203, 213, 225, 0.28);
+  border-color: rgba(212, 206, 224, 0.28);
   box-shadow:
-    inset 0 1px 0 0 rgba(226, 232, 240, 0.24),
-    inset 0 -1px 0 0 rgba(7, 9, 13, 0.5),
-    0 24px 56px -22px rgba(3, 5, 9, 0.95);
+    inset 0 1px 0 0 rgba(242, 206, 136, 0.22),
+    inset 0 -1px 0 0 rgba(8, 7, 12, 0.52),
+    0 24px 56px -22px rgba(4, 3, 8, 0.96);
 }
 
 .liquid-glass-pill {
   background: linear-gradient(
     135deg,
-    rgba(27, 36, 52, 0.88) 0%,
-    rgba(17, 23, 34, 0.82) 100%
+    rgba(33, 25, 54, 0.88) 0%,
+    rgba(19, 14, 32, 0.84) 100%
   );
   backdrop-filter: blur(22px) saturate(155%);
   -webkit-backdrop-filter: blur(22px) saturate(155%);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  border: 1px solid rgba(196, 181, 253, 0.22);
   box-shadow:
-    inset 0 1px 0 0 rgba(226, 232, 240, 0.18),
-    0 10px 32px -12px rgba(3, 5, 9, 0.72);
+    inset 0 1px 0 0 rgba(232, 228, 240, 0.18),
+    0 10px 32px -12px rgba(4, 3, 8, 0.75);
 }
 
 .metallic-shimmer {
   background: linear-gradient(
     110deg,
-    rgba(56, 189, 248, 0) 28%,
-    rgba(125, 211, 252, 0.55) 50%,
-    rgba(56, 189, 248, 0) 72%
+    rgba(229, 184, 105, 0) 28%,
+    rgba(242, 206, 136, 0.58) 50%,
+    rgba(229, 184, 105, 0) 72%
   );
   background-size: 220% 100%;
   animation: shimmerSweep 4.5s linear infinite;
@@ -224,13 +224,13 @@ body {
     opacity: 0;
     filter: blur(6px);
     transform: translateY(4px);
-    text-shadow: 0 0 18px rgba(125, 211, 252, 0.85);
+    text-shadow: 0 0 18px rgba(242, 206, 136, 0.85);
   }
   55% {
     opacity: 1;
     filter: blur(0);
     transform: translateY(0);
-    text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+    text-shadow: 0 0 10px rgba(229, 184, 105, 0.35);
   }
   100% {
     opacity: 1;

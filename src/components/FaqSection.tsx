@@ -86,8 +86,8 @@ function FaqNetworkCanvas() {
             const alpha = (1 - dist / 115) * 0.28;
             const isHubEdge = coords[i].r > 2 || coords[j].r > 2;
             ctx.strokeStyle = isHubEdge
-              ? `rgba(56, 189, 248, ${(alpha * 1.15).toFixed(3)})`
-              : `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
+              ? `rgba(229, 184, 105, ${(alpha * 1.15).toFixed(3)})`
+              : `rgba(167, 148, 209, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(coords[i].x, coords[i].y);
             ctx.lineTo(coords[j].x, coords[j].y);
@@ -97,7 +97,7 @@ function FaqNetworkCanvas() {
       }
 
       for (const c of coords) {
-        ctx.fillStyle = c.r > 2 ? "rgba(56, 189, 248, 0.92)" : "rgba(203, 213, 225, 0.72)";
+        ctx.fillStyle = c.r > 2 ? "rgba(229, 184, 105, 0.92)" : "rgba(212, 206, 224, 0.72)";
         ctx.beginPath();
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
         ctx.fill();
@@ -151,7 +151,7 @@ export default function FaqSection() {
               inversión.
             </p>
 
-            <div className="rounded-2xl bg-scene-950/75 border border-line overflow-hidden shadow-[inset_0_1px_0_rgba(226,232,240,0.08)]">
+            <div className="rounded-2xl bg-scene-950/75 border border-line overflow-hidden shadow-[inset_0_1px_0_rgba(232,228,240,0.08)]">
               <FaqNetworkCanvas />
             </div>
           </div>

@@ -117,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. NOSOTROS — 30% Plomo Acero Oscuro */}
+      {/* 2. NOSOTROS — 30% Ciruela / Índigo Oscuro */}
       <section
         id="nosotros"
         className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-lead-surface border-b border-line overflow-hidden"
@@ -189,7 +189,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. SOLUCIONES — 60% Negro Obsidiana con tarjetas en 30% Plomo Acero Oscuro */}
+      {/* 3. SOLUCIONES — 60% Negro Obsidiana con tarjetas en 30% Ciruela / Índigo Oscuro */}
       <section
         id="soluciones"
         className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-scene-950 border-b border-line overflow-hidden"
