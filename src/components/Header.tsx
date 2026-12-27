@@ -115,7 +115,7 @@ export default function Header() {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full bg-accent shadow-[0_0_10px_rgba(229,184,105,0.65)]"
+                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full bg-accent shadow-[0_0_10px_rgba(167,139,250,0.75)]"
                   />
                 )}
               </a>
@@ -128,7 +128,7 @@ export default function Header() {
             href={contactHref}
             target={contactHref.startsWith("http") ? "_blank" : undefined}
             rel={contactHref.startsWith("http") ? "noopener noreferrer" : undefined}
-            className={`hidden md:inline-flex items-center gap-1.5 bg-accent text-obsidian rounded-full font-semibold hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color,padding,font-size] duration-200 ease-out glow-accent ${
+            className={`hidden md:inline-flex items-center gap-1.5 bg-accent-solid text-white rounded-full font-semibold hover:bg-accent-solid-hover active:scale-[0.97] transition-[transform,background-color,padding,font-size] duration-200 ease-out glow-accent ${
               scrolled ? "px-4 py-1.5 text-xs" : "px-5 py-2 text-sm"
             }`}
           >
@@ -164,7 +164,7 @@ export default function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={`block py-2.5 px-3 rounded-xl text-base font-medium transition-colors duration-150 ${
                     isActive
-                      ? "bg-accent-soft text-accent"
+                      ? "bg-accent-soft text-accent-hover"
                       : "text-ink-soft hover:text-ink hover:bg-scene-800/80"
                   }`}
                 >
@@ -178,7 +178,7 @@ export default function Header() {
                 target={contactHref.startsWith("http") ? "_blank" : undefined}
                 rel={contactHref.startsWith("http") ? "noopener noreferrer" : undefined}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-obsidian py-3 rounded-full font-semibold text-sm active:scale-[0.98] transition-[transform,background-color] duration-150"
+                className="flex items-center justify-center gap-2 bg-accent-solid hover:bg-accent-solid-hover text-white py-3 rounded-full font-semibold text-sm active:scale-[0.98] transition-[transform,background-color] duration-150"
               >
                 <span>Cotizar proyecto</span>
                 <ArrowUpRight className="w-4 h-4" />

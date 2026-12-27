@@ -178,7 +178,7 @@ export default function ContactSection() {
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-obsidian font-semibold text-sm px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out glow-accent cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-accent-solid hover:bg-accent-solid-hover text-white font-semibold text-sm px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out glow-accent cursor-pointer"
                 >
                   <span>Enviar consulta</span>
                   <ArrowUpRight className="w-4 h-4" />

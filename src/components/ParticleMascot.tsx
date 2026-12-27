@@ -86,10 +86,10 @@ export default function ParticleMascot() {
           const scatter = prefersReducedMotion ? 0 : 70 + ((px * 13 + py * 7) % 140);
 
           const alpha = Math.min(1, (a / 255) * (lum > 180 ? 1 : 0.92));
-          // Subtle pearl-champagne/lilac reflection so chrome particles harmonize with Obsidian + Dark Plum + Champagne Gold
-          const tintR = Math.min(255, Math.round(r * (lum > 225 ? 1.0 : 0.95) + (lum > 225 ? 4 : 0)));
-          const tintG = Math.round(g * (lum > 225 ? 0.98 : 0.91));
-          const tintB = Math.min(255, Math.round(b * (lum > 225 ? 0.93 : 1.02) + (lum > 225 ? 0 : 5)));
+          // Subtle chrome-lavender reflection so particles harmonize with Obsidian + Dark Lead + Amethyst Purple
+          const tintR = Math.min(255, Math.round(r * (lum > 225 ? 0.97 : 0.93)));
+          const tintG = Math.round(g * (lum > 225 ? 0.95 : 0.9));
+          const tintB = Math.min(255, Math.round(b * 1.03 + (lum > 225 ? 6 : 8)));
 
           nextParticles.push({
             x: originX + Math.cos(angle) * scatter,
@@ -229,7 +229,7 @@ export default function ParticleMascot() {
     <div className="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] flex items-center justify-center">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,184,105,0.09)_0%,rgba(49,32,84,0.34)_38%,transparent_66%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.16)_0%,rgba(34,32,48,0.34)_40%,transparent_66%)]"
       />
       <canvas
         ref={canvasRef}

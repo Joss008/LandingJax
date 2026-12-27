@@ -114,7 +114,7 @@ export default function ConnectedArchitecture() {
                 onClick={() => handleSelectArea(area.id)}
                 className={`px-3 py-1.5 rounded-full text-[10px] font-mono tracking-wider transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${
                   isActive
-                    ? "bg-accent text-obsidian font-semibold glow-accent"
+                    ? "bg-accent-solid text-white font-semibold glow-accent"
                     : "bg-scene-950/80 border border-line text-ink-soft hover:text-ink hover:border-line-strong"
                 }`}
               >
@@ -149,15 +149,15 @@ export default function ConnectedArchitecture() {
                 onClick={() => setManualLayer(layer.id)}
                 className={`flex items-center justify-between gap-2 px-4 py-3.5 rounded-2xl text-sm transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${
                   isActive
-                    ? "bg-accent text-obsidian font-semibold glow-accent"
+                    ? "bg-accent-solid text-white font-semibold glow-accent"
                     : "bg-scene-950/80 border border-line text-ink-soft hover:border-line-strong hover:text-ink"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-obsidian" : "text-accent"}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-accent"}`} />
                   <span className="font-medium">{layer.label}</span>
                 </div>
-                {isActive && <span className="w-2 h-2 rounded-full bg-obsidian shrink-0" />}
+                {isActive && <span className="w-2 h-2 rounded-full bg-white shrink-0" />}
               </button>
             );
           })}

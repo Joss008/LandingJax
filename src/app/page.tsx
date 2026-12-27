@@ -62,7 +62,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
                 <a
                   href="#contacto"
-                  className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-obsidian font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out glow-accent"
+                  className="inline-flex items-center gap-2 bg-accent-solid hover:bg-accent-solid-hover text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full active:scale-[0.97] transition-[transform,background-color] duration-150 ease-out glow-accent"
                 >
                   <span>Cotizar proyecto</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -117,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. NOSOTROS — 30% Ciruela / Índigo Oscuro */}
+      {/* 2. NOSOTROS — 30% Plomo Grafito Oscuro */}
       <section
         id="nosotros"
         className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-lead-surface border-b border-line overflow-hidden"
@@ -189,7 +189,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. SOLUCIONES — 60% Negro Obsidiana con tarjetas en 30% Ciruela / Índigo Oscuro */}
+      {/* 3. SOLUCIONES — 60% Negro Obsidiana con tarjetas en 30% Plomo Grafito Oscuro */}
       <section
         id="soluciones"
         className="relative w-full py-24 sm:py-28 px-4 sm:px-6 scroll-mt-16 bg-scene-950 border-b border-line overflow-hidden"
@@ -236,7 +236,7 @@ export default function Home() {
                       <span
                         className={`font-mono text-[11px] font-medium px-2.5 py-1 rounded-full ${
                           service.featured
-                            ? "bg-accent-soft text-accent"
+                            ? "bg-accent-soft text-accent-hover"
                             : "bg-scene-900 border border-line text-ink-mute"
                         }`}
                       >
